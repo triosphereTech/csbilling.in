@@ -124,7 +124,7 @@ export default function Contact() {
       </section>
       <footer className="mini-foot">
         <span>© 2026 Triosphere · Proudly made in India</span>
-        <nav><a href="/#how">How it works</a><a href="/#letter">About</a><a href="#">Privacy Policy</a></nav>
+        <nav><a href="/#how">How it works</a><a href="/#features">Features</a><a href="#">Privacy Policy</a></nav>
         <Logo />
       </footer>
     </main>

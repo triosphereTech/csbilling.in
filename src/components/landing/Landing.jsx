@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Loop, Features, Compare, FAQ, CheckIcon, ArrowIcon } from "./Sections";
 
 const IMG = "/Media/Images";
 
@@ -98,7 +99,7 @@ export function Nav() {
       <a href="/" aria-label="Home"><Logo /></a>
       <nav className="nav__links">
         <a href="/#how">How it works</a>
-        <a href="/#letter">About</a>
+        <a href="/#features">Features</a><a href="/#faq">FAQ</a>
         <a href="/contact">Contact</a>
       </nav>
       <div className="nav__actions">
@@ -110,7 +111,7 @@ export function Nav() {
       </div>
       <div className="nav__menu" onClick={() => setOpen(false)}>
         <a href="/#how">How it works</a>
-        <a href="/#letter">About</a>
+        <a href="/#features">Features</a><a href="/#faq">FAQ</a>
         <a href="/contact">Contact</a>
         <a href="#">Sign in</a>
       </div>
@@ -151,10 +152,10 @@ function Hero() {
         <p className="hero__sub rise" style={{ "--d": "180ms" }}>
           Bills, payments, TDS and reminders in one calm place for your practice.
         </p>
-        <div className="rise" style={{ "--d": "270ms" }}>
+        {/* <div className="rise" style={{ "--d": "270ms" }}>
           <a href="#cta" className="btn btn--primary btn--lg">Book a demo</a>
           <p className="hero__note">Import your Excel bills in minutes. Bill numbers stay exactly as they are.</p>
-        </div>
+        </div> */}
 
         <div className="tabs rise" style={{ "--d": "380ms" }} role="tablist">
           {TABS.map((t, i) => (
@@ -373,18 +374,24 @@ function CTA() {
   return (
     <section className="cta-wrap" id="cta">
       <div className="cta" data-reveal>
-        <h2>Ready to simplify your billing</h2>
-        <p>Bring your Excel. We&apos;ll have your practice running in an afternoon.</p>
+        <p className="cta__eyebrow">Free 20-minute demo</p>
+        <h2>See your own bills in CS Billing</h2>
+        <p>Send us one Excel sheet. On the call we&apos;ll show your clients, bills and outstanding, already imported.</p>
         <div className="cta__btns">
-          <a href="#" className="btn btn--white btn--lg">Book a demo</a>
-          <a href="/contact" className="btn btn--ghost btn--lg">Talk to us</a>
+          <a href="/contact" className="btn btn--white btn--lg">Book a free demo <span className="btn__ic">{ArrowIcon}</span></a>
+          <a href="mailto:hello@csbilling.in" className="btn btn--ghost btn--lg">Email us a question</a>
         </div>
+        <ul className="cta__ticks">
+          <li>{CheckIcon} Free setup and import</li>
+          <li>{CheckIcon} No card required</li>
+          <li>{CheckIcon} Keep your bill numbers</li>
+        </ul>
         <hr />
         <footer className="foot">
           <div>
             <p className="foot__made"><b>Proudly made in India</b> © 2026 Triosphere</p>
             <nav>
-              <a href="/#how">How it works</a><a href="/#letter">About</a><a href="/contact">Contact</a><a href="#">Terms of Service</a><a href="#">Privacy Policy</a>
+              <a href="/#how">How it works</a><a href="/#features">Features</a><a href="/#faq">FAQ</a><a href="/contact">Contact</a><a href="#">Terms of Service</a><a href="#">Privacy Policy</a>
             </nav>
           </div>
           <Logo light />
@@ -400,10 +407,14 @@ export default function Landing() {
     <main className="landing">
       <Nav />
       <Hero />
-      <Thoughts />
+      {/* <Thoughts /> */}
+      <Loop />
+      <Features />
       <Story />
       <HowItWorks />
-      <Letter />
+      {/* <Letter /> */}
+      <Compare />
+      <FAQ />
       <CTA />
     </main>
   );
