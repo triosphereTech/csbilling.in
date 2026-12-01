@@ -64,7 +64,7 @@ export default function Contact() {
             <p className="eyebrow rise" style={{ "--d": "0ms" }}>Contact</p>
             <h1 className="rise" style={{ "--d": "90ms" }}>Let&apos;s talk about<br />your practice</h1>
             <p className="rise" style={{ "--d": "180ms" }}>
-              Send us a sample of your current bills and we&apos;ll show you how they look in CS Billing.
+              Whether you run a CS or CA practice, send us a sample of your current bills and we&apos;ll show you how they look in CS Billing.
               A real person replies within one working day.
             </p>
             <div className="c-list">
@@ -95,10 +95,10 @@ export default function Contact() {
               <form action={FORM_ENDPOINT} method="POST" onSubmit={onSubmit}>
                 <input type="hidden" name="access_key" value={FORM_ACCESS_KEY} />
                 <h2>Book a demo</h2>
-                <p className="mb-3" >Tell us a little about your practice.</p>
+                <p className="mb-3" >Tell us a little about your CS or CA practice.</p>
                 <br />
                 <div className="form__row">
-                  <label className="field">Full name<input required name="name" placeholder="CS Chintan Patel" /></label>
+                  <label className="field">Full name<input required name="name" placeholder="Your full name" /></label>
                   <label className="field">Firm name<input name="firm" placeholder="Patel & Associates" /></label>
                 </div>
                 <div className="form__row">

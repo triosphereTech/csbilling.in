@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Loop, Features, Compare, FAQ, CheckIcon, ArrowIcon } from "./Sections";
 
 const IMG = "/Media/Images";
@@ -85,9 +86,83 @@ export function Logo({ light }) {
 
 /* ---------- sections ---------- */
 
+// Same order as the sections on the page, so the underline moves left to right.
+const NAV = [
+  { id: "features", label: "Features", href: "/#features" },
+  { id: "how", label: "How it works", href: "/#how" },
+  { id: "faq", label: "FAQ", href: "/#faq" },
+  { id: "cta", label: "Contact", href: "/contact" },
+];
+
+// Id of the menu item whose section is on screen (null in between).
+function useActiveSection() {
+  const path = usePathname();
+  const [active, setActive] = useState(null);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (path.startsWith("/contact")) return setActive("cta");
+      const line = window.innerHeight * 0.45;
+      const hit = NAV.find(({ id }) => {
+        const r = document.getElementById(id)?.getBoundingClientRect();
+        return r && r.top <= line && r.bottom > line;
+      });
+      setActive(hit ? hit.id : null);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      cancelAnimationFrame(raf);
+    };
+  }, [path]);
+  return active;
+}
+
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
+  // While the mobile menu is open: lock page scroll, close on Escape or when resized to desktop.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const mq = window.matchMedia("(min-width: 901px)");
+    const close = () => setOpen(false);
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    root.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", close);
+    return () => {
+      root.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", close);
+    };
+  }, [open]);
+  const linksRef = useRef(null);
+  const lineRef = useRef(null);
+  useEffect(() => {
+    const nav = linksRef.current;
+    const line = lineRef.current;
+    const place = () => {
+      const link = active && nav.querySelector(`[data-id="${active}"]`);
+      line.style.opacity = link ? 1 : 0;
+      if (!link) return;
+      // Percentages, so the position is correct at any page scale.
+      const n = nav.getBoundingClientRect();
+      const r = link.getBoundingClientRect();
+      if (!n.width) return;
+      line.style.left = `${((r.left - n.left) / n.width) * 100}%`;
+      line.style.width = `${(r.width / n.width) * 100}%`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [active]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
@@ -95,27 +170,41 @@ export function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
+    <>
     <header className={`nav ${scrolled ? "nav--scrolled" : ""} ${open ? "nav--open" : ""}`}>
       <a href="/" aria-label="Home"><Logo /></a>
-      <nav className="nav__links">
-        <a href="/#how">How it works</a>
-        <a href="/#features">Features</a><a href="/#faq">FAQ</a>
-        <a href="/contact">Contact</a>
+      <nav className="nav__links" ref={linksRef}>
+        {NAV.map((n) => (
+          <a key={n.id} href={n.href} data-id={n.id} className={active === n.id ? "is-active" : ""} aria-current={active === n.id ? "location" : undefined}>{n.label}</a>
+        ))}
+        <span className="nav__line" ref={lineRef} aria-hidden />
       </nav>
       <div className="nav__actions">
         <a href="#" className="nav__signin">Sign in</a>
         <a href="/contact" className="btn btn--primary">Book a demo</a>
-        <button className="nav__burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <button className="nav__burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
           <span /><span />
         </button>
       </div>
-      <div className="nav__menu" onClick={() => setOpen(false)}>
-        <a href="/#how">How it works</a>
-        <a href="/#features">Features</a><a href="/#faq">FAQ</a>
-        <a href="/contact">Contact</a>
-        <a href="#">Sign in</a>
-      </div>
     </header>
+    {/* Outside the header: its blur would otherwise trap a full-screen panel inside the pill. */}
+    <div id="mobile-menu" className={`mmenu ${open ? "mmenu--open" : ""}`} inert={!open}>
+      <nav className="mmenu__links" aria-label="Mobile">
+        {NAV.map((n) => (
+          <a key={n.id} href={n.href} onClick={() => setOpen(false)}>{n.label}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+        ))}
+        <a href="#" onClick={() => setOpen(false)}>Sign in
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
+        </a>
+      </nav>
+      <div className="mmenu__foot">
+        <p>Have a question? Talk to our team and see CS Billing in action.</p>
+        <a href="/contact" className="btn btn--primary btn--lg" onClick={() => setOpen(false)}>Book a free demo</a>
+      </div>
+    </div>
+    </>
   );
 }
 
@@ -124,18 +213,17 @@ const TABS = [
   { key: "bill", label: "New bill", icon: Icon.bill, src: `${IMG}/Mockups/image.png` },
   { key: "import", label: "Import", icon: Icon.upload, src: `${IMG}/Mockups/ImportData.png` },
 ];
-const TAB_MS = 6000;
+const SLIDE_MS = 3000;
+// The set is repeated so slides wrap around off-screen and the loop never jumps back.
+const SLIDES = [...TABS, ...TABS];
 
 function Hero() {
   const [active, setActive] = useState(0);
-  const [cycle, setCycle] = useState(0); // restarts progress bar animation
   useEffect(() => {
-    const t = setTimeout(() => {
-      setActive((a) => (a + 1) % TABS.length);
-      setCycle((c) => c + 1);
-    }, TAB_MS);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setActive((a) => (a + 1) % SLIDES.length), SLIDE_MS);
     return () => clearTimeout(t);
-  }, [active, cycle]);
+  }, [active]);
 
   return (
     <section className="hero" id="top">
@@ -143,48 +231,43 @@ function Hero() {
       <div className="hero__inner">
         <p className="eyebrow rise" style={{ "--d": "0ms" }}>
           <span className="laurel">{Icon.laurel}</span>
-          Made for Company Secretaries
+          Made for CS and CA professionals
           <span className="laurel laurel--r">{Icon.laurel}</span>
         </p>
         <h1 className="hero__title rise" style={{ "--d": "90ms" }}>
-          Simplify your billing and<br />focus on compliance
+          Simplify your billing and{" "}<br />focus on your clients
         </h1>
         <p className="hero__sub rise" style={{ "--d": "180ms" }}>
-          Bills, payments, TDS and reminders in one calm place for your practice.
+          Bills, payments, TDS and reminders in one calm place for your CS or CA practice.
         </p>
         {/* <div className="rise" style={{ "--d": "270ms" }}>
           <a href="#cta" className="btn btn--primary btn--lg">Book a demo</a>
           <p className="hero__note">Import your Excel bills in minutes. Bill numbers stay exactly as they are.</p>
         </div> */}
-
-        <div className="tabs rise" style={{ "--d": "380ms" }} role="tablist">
-          {TABS.map((t, i) => (
-            <button
-              key={t.key}
-              role="tab"
-              aria-selected={i === active}
-              className={`tab ${i === active ? "tab--on" : ""}`}
-              onClick={() => { setActive(i); setCycle((c) => c + 1); }}
-            >
-              <span className="tab__icon">{t.icon}</span>
-              {t.label}
-              <span className="tab__track">
-                {i === active && <span key={cycle} className="tab__bar" style={{ animationDuration: `${TAB_MS}ms` }} />}
-              </span>
-            </button>
-          ))}
-        </div>
       </div>
 
-      <div className="showcase rise" style={{ "--d": "480ms" }}>
-        <div className="showcase__frame">
-          <div className="showcase__chrome"><i /><i /><i /></div>
-          <div className="showcase__stage">
-            {TABS.map((t, i) => (
-              <img key={t.key} src={t.src} alt={`${t.label} screen`} className={`shot ${i === active ? "shot--on" : ""}`} />
-            ))}
-          </div>
-        </div>
+      <div className="slider rise" style={{ "--d": "380ms" }} aria-roledescription="carousel" aria-label="Product screens">
+        {SLIDES.map((t, i) => {
+          const n = SLIDES.length;
+          let o = (i - active + n) % n;
+          if (o > n / 2) o -= n;
+          const near = Math.abs(o) <= 1;
+          return (
+            <div
+              key={i}
+              className={`slide ${o === 0 ? "slide--on" : ""} ${near ? "" : "slide--off"}`}
+              style={{ "--o": o, "--s": o === 0 ? 1 : 0.86 }}
+              aria-hidden={o !== 0}
+              onClick={near && o !== 0 ? () => setActive(i) : undefined}
+            >
+              <h2 className="slide__title"><span className="tab__icon">{t.icon}</span>{t.label}</h2>
+              <div className="showcase__frame">
+                <div className="showcase__chrome"><i /><i /><i /></div>
+                <div className="showcase__stage"><img className="slide__img" src={t.src} alt={`${t.label} screen`} /></div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -290,7 +373,7 @@ const STEPS = [
     ),
   },
   {
-    title: "Raise a bill in seconds.", body: "Professional fees and reimbursements in one bill, with a live preview as you type.",
+    title: "Raise a bill in seconds.", body: "Audit, tax and compliance fees with reimbursements in one bill, with a live preview as you type.",
     card: (
       <div className="mini">
         <div className="mini__head"><b>CIPA/2026-27/060</b><span>27 Nov 2026</span></div>
@@ -345,6 +428,54 @@ function HowItWorks() {
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+const ALT = [
+  {
+    title: "Import your past bills", body: "Bring clients and bills over from Excel, without retyping anything.",
+    points: ["Upload, map, review and import", "Bill numbers kept exactly as they are", "Clients created along the way"],
+    img: `${IMG}/Mockups/ImportData.png`, alt: "Import data screen",
+  },
+  {
+    title: "Raise a bill in seconds", body: "Audit, tax and compliance fees with reimbursements, all in one bill.",
+    points: ["Live preview as you type", "GST charged only on your fees", "Reimbursements shown separately"],
+    img: `${IMG}/Mockups/image.png`, alt: "New bill screen",
+  },
+  {
+    title: "Record payments and TDS", body: "Match what came in against each bill and see the balance straight away.",
+    points: ["Full or part payments", "TDS tracked on every bill", "Outstanding updates instantly"],
+    card: STEPS[2].card,
+  },
+  {
+    title: "Stay on top of what's due", body: "See your whole practice on one dashboard and follow up at the right time.",
+    points: ["Overdue bills at a glance", "Reminders sorted by age", "Figures for the full financial year"],
+    img: `${IMG}/Mockups/Dashboard.png`, alt: "Dashboard screen",
+  },
+];
+
+function AltRows() {
+  return (
+    <section className="sec alt" id="how">
+      <div className="sec-head" data-reveal>
+        <p className="sec-eyebrow">How it works</p>
+        <h2>See how CS Billing works</h2>
+        <p>From your old Excel sheet to a paid bill, one simple step at a time.</p>
+      </div>
+      {ALT.map((r) => (
+        <div key={r.title} className="alt__row">
+          <div className="alt__text" data-reveal>
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+            <ul>{r.points.map((x) => (<li key={x}><span>{CheckIcon}</span>{x}</li>))}</ul>
+            <a href="/contact" className="alt__link" aria-label={`Book a demo: ${r.title}`}>Book a demo {ArrowIcon}</a>
+          </div>
+          <div className="alt__media" data-reveal style={{ "--d": "120ms" }}>
+            {r.img ? <img src={r.img} alt={r.alt} loading="lazy" /> : r.card}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
@@ -410,8 +541,9 @@ export default function Landing() {
       {/* <Thoughts /> */}
       <Loop />
       <Features />
-      <Story />
-      <HowItWorks />
+      {/* <Story /> */}
+      {/* <HowItWorks /> */}
+      <AltRows />
       {/* <Letter /> */}
       <Compare />
       <FAQ />

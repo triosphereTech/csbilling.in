@@ -69,7 +69,7 @@ export function Loop() {
 export function Features() {
   return (
     <section className="sec feats" id="features">
-      <Head eyebrow="Features" title="Everything a CS practice bills for, in one place" sub="Built around professional fees, reimbursements and TDS, not retail invoices." />
+      <Head eyebrow="Features" title="Everything a CS or CA practice bills for, in one place" sub="Built around audit, tax and compliance fees, reimbursements and TDS, not retail invoices." />
       <div className="bento">
         <article className="card bento__a" data-reveal>
           <span className="ic">{I.bill}</span>
@@ -150,7 +150,7 @@ function Mark({ v }) {
 export function Compare() {
   return (
     <section className="sec compare" id="compare">
-      <Head eyebrow="Why CS Billing" title="Made for a CS practice, not a shop counter" sub="How it compares with what most practices use today." />
+      <Head eyebrow="Why CS Billing" title="Made for CS and CA practices, not a shop counter" sub="How it compares with what most CS and CA practices use today." />
       <div className="card compare__table" data-reveal>
         <div className="compare__row compare__row--head">
           <span />
@@ -176,17 +176,17 @@ export function Compare() {
 const FAQS = [
   ["Can I keep my current bill numbers?", "Yes. When you import from Excel, every bill keeps its original number, and new bills continue from your last one in the same financial-year series."],
   ["How do I move my existing data in?", "Upload your Excel file, match the columns once, review, and import. Most practices finish in under an hour. We can also do it for you during the demo."],
-  ["Does it handle GST and reimbursements correctly?", "GST is applied only to professional fees. Reimbursements at actuals (ROC fees, stamp duty and so on) are shown separately and are not taxed."],
+  ["Does it handle GST and reimbursements correctly?", "GST is applied only to professional fees. Reimbursements at actuals (ROC fees, government challans, stamp duty and so on) are shown separately and are not taxed."],
   ["How is TDS recorded?", "When you record a payment, enter the TDS deducted. It is tracked per bill and totalled per client and per year, so matching with Form 26AS is simple."],
   ["Is my client data safe?", "Data is encrypted in transit and at rest, backed up daily, and never shared. You can export everything to Excel whenever you like."],
-  ["Who is CS Billing for?", "Company Secretaries in practice, from solo professionals to firms with a team, who bill clients for compliance and advisory work."],
+  ["Who is CS Billing for?", "Company Secretaries and Chartered Accountants in practice, from solo professionals to firms with a team, who bill clients for audit, tax, compliance and advisory work."],
 ];
 
 export function FAQ() {
   const [open, setOpen] = useState(0);
   return (
     <section className="sec faq" id="faq">
-      <Head eyebrow="FAQ" title="Questions practices ask us" />
+      <Head eyebrow="FAQ" title="Questions CS and CA practices ask us" />
       <div className="faq__list" data-reveal>
         {FAQS.map(([q, a], i) => (
           <div key={q} className={`faq__item ${open === i ? "is-open" : ""}`}>
