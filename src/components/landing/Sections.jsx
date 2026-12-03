@@ -43,8 +43,8 @@ const LOOP = [
 
 export function Loop() {
   return (
-    <section className="sec loop" id="how-it-flows">
-      <Head eyebrow="The workflow" title="One flow, six steps, every month" sub="CS Billing does one job and does it fully: from the bill you raise to the rupee you collect." />
+    <section className="sec loop" id="how">
+      <Head eyebrow="The workflow" title="One flow, six steps, every month" sub="CBilling does one job and does it fully: from the bill you raise to the rupee you collect." />
       <div className="loop__grid">
         {LOOP.map((x, i) => (
           <Fragment key={x.t}>
@@ -150,13 +150,13 @@ function Mark({ v }) {
 export function Compare() {
   return (
     <section className="sec compare" id="compare">
-      <Head eyebrow="Why CS Billing" title="Made for CS and CA practices, not a shop counter" sub="How it compares with what most CS and CA practices use today." />
+      <Head eyebrow="Compare" title="Made for CS and CA practices, not a shop counter" sub="How it compares with what most CS and CA practices use today." />
       <div className="card compare__table" data-reveal>
         <div className="compare__row compare__row--head">
           <span />
           <span>Excel / Word</span>
           <span>Generic accounting software</span>
-          <span className="hl">CS Billing</span>
+          <span className="hl">CBilling</span>
         </div>
         {ROWS.map(([label, a, b, c]) => (
           <div key={label} className="compare__row">
@@ -179,7 +179,7 @@ const FAQS = [
   ["Does it handle GST and reimbursements correctly?", "GST is applied only to professional fees. Reimbursements at actuals (ROC fees, government challans, stamp duty and so on) are shown separately and are not taxed."],
   ["How is TDS recorded?", "When you record a payment, enter the TDS deducted. It is tracked per bill and totalled per client and per year, so matching with Form 26AS is simple."],
   ["Is my client data safe?", "Data is encrypted in transit and at rest, backed up daily, and never shared. You can export everything to Excel whenever you like."],
-  ["Who is CS Billing for?", "Company Secretaries and Chartered Accountants in practice, from solo professionals to firms with a team, who bill clients for audit, tax, compliance and advisory work."],
+  ["Who is CBilling for?", "Company Secretaries and Chartered Accountants in practice, from solo professionals to firms with a team, who bill clients for audit, tax, compliance and advisory work."],
 ];
 
 export function FAQ() {

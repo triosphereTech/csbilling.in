@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560">
+<ellipse cx="320" cy="300" rx="300" ry="250" fill="#e8edf8"/>
+<path d="M40 330C40 150 180 50 330 50c120 0 210 50 260 130-60-50-140-80-250-80C190 100 80 190 40 330z" fill="#24408e"/>
+<rect x="150" y="190" width="340" height="210" rx="20" fill="#fff" stroke="#9fb0d8" stroke-width="2" stroke-dasharray="8 7"/>
+<g fill="none" stroke="#9fb0d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="286" y="232" width="68" height="54" rx="6"/><circle cx="305" cy="252" r="7"/><path d="m290 282 20-18 14 12 10-8 18 14"/></g>
+<text x="320" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#24408e">Illustration placeholder</text>
+<text x="320" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#5b6478">Team with a laptop</text>
+</svg>

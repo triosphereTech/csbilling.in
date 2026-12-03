@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Loop, Features, Compare, FAQ, CheckIcon, ArrowIcon } from "./Sections";
+import { Loop, Features, Compare, FAQ } from "./Sections";
+import { Logo, Modules, KeyPoints, DemoSection, SiteFooter, CheckIcon, ArrowIcon } from "./Blocks";
+
+export { Logo };
 
 const IMG = "/Media/Images";
 
@@ -75,15 +78,6 @@ const Icon = {
   ),
 };
 
-export function Logo({ light }) {
-  return (
-    <span className={`logo ${light ? "logo--light" : ""}`}>
-      <span className="logo__mark">cs</span>
-      <span className="logo__word">billing</span>
-    </span>
-  );
-}
-
 /* ---------- sections ---------- */
 
 // Same order as the sections on the page, so the underline moves left to right.
@@ -91,7 +85,7 @@ const NAV = [
   { id: "features", label: "Features", href: "/#features" },
   { id: "how", label: "How it works", href: "/#how" },
   { id: "faq", label: "FAQ", href: "/#faq" },
-  { id: "cta", label: "Contact", href: "/contact" },
+  { id: "demo", label: "Contact", href: "/contact" },
 ];
 
 // Id of the menu item whose section is on screen (null in between).
@@ -102,7 +96,7 @@ function useActiveSection() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      if (path.startsWith("/contact")) return setActive("cta");
+      if (path.startsWith("/contact")) return setActive("demo");
       const line = window.innerHeight * 0.45;
       const hit = NAV.find(({ id }) => {
         const r = document.getElementById(id)?.getBoundingClientRect();
@@ -181,7 +175,7 @@ export function Nav() {
       </nav>
       <div className="nav__actions">
         <a href="#" className="nav__signin">Sign in</a>
-        <a href="/contact" className="btn btn--primary">Book a demo</a>
+        <a href="/#demo" className="btn btn--outline">Book a demo</a>
         <button className="nav__burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
           <span /><span />
         </button>
@@ -200,8 +194,8 @@ export function Nav() {
         </a>
       </nav>
       <div className="mmenu__foot">
-        <p>Have a question? Talk to our team and see CS Billing in action.</p>
-        <a href="/contact" className="btn btn--primary btn--lg" onClick={() => setOpen(false)}>Book a free demo</a>
+        <p>Have a question? Talk to our team and see CBilling in action.</p>
+        <a href="/#demo" className="btn btn--primary btn--lg" onClick={() => setOpen(false)}>Book a free demo</a>
       </div>
     </div>
     </>
@@ -218,6 +212,30 @@ const SLIDE_MS = 3000;
 const SLIDES = [...TABS, ...TABS];
 
 function Hero() {
+  return (
+    <section className="hero" id="top">
+      <div className="wrap hero__grid">
+        <div className="hero__text">
+          <p className="eyebrow rise" style={{ "--d": "0ms" }}>Made for CS and CA professionals</p>
+          <h1 className="hero__title rise" style={{ "--d": "80ms" }}>Simplify your billing and focus on your clients</h1>
+          <p className="hero__sub rise" style={{ "--d": "160ms" }}>
+            Bills, payments, TDS and reminders in one calm place for your CS or CA practice.
+          </p>
+          <div className="hero__ctas rise" style={{ "--d": "240ms" }}>
+            <a href="#demo" className="btn btn--primary btn--lg">Book a free demo</a>
+            <a href="#features" className="btn btn--outline btn--lg">See features</a>
+          </div>
+        </div>
+        <div className="hero__art rise" style={{ "--d": "200ms" }}>
+          {/* Temporary illustration: replace with the final artwork */}
+          <img src={`${IMG}/Props/Hero.png`} alt="CA and CS professionals using CBilling" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Screens() {
   const [active, setActive] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -226,27 +244,8 @@ function Hero() {
   }, [active]);
 
   return (
-    <section className="hero" id="top">
-      <div className="hero__bg" aria-hidden />
-      <div className="hero__inner">
-        <p className="eyebrow rise" style={{ "--d": "0ms" }}>
-          <span className="laurel">{Icon.laurel}</span>
-          Made for CS and CA professionals
-          <span className="laurel laurel--r">{Icon.laurel}</span>
-        </p>
-        <h1 className="hero__title rise" style={{ "--d": "90ms" }}>
-          Simplify your billing and{" "}<br />focus on your clients
-        </h1>
-        <p className="hero__sub rise" style={{ "--d": "180ms" }}>
-          Bills, payments, TDS and reminders in one calm place for your CS or CA practice.
-        </p>
-        {/* <div className="rise" style={{ "--d": "270ms" }}>
-          <a href="#cta" className="btn btn--primary btn--lg">Book a demo</a>
-          <p className="hero__note">Import your Excel bills in minutes. Bill numbers stay exactly as they are.</p>
-        </div> */}
-      </div>
-
-      <div className="slider rise" style={{ "--d": "380ms" }} aria-roledescription="carousel" aria-label="Product screens">
+    <section className="screens">
+      <div className="slider" aria-roledescription="carousel" aria-label="Product screens">
         {SLIDES.map((t, i) => {
           const n = SLIDES.length;
           let o = (i - active + n) % n;
@@ -299,7 +298,7 @@ function Thoughts() {
 
 // Sentence whose words light up as you scroll; inline UI chips sit between words.
 const STORY = [
-  "CS Billing helps you raise", { chip: "bill" }, "GST-ready bills,",
+  "CBilling helps you raise", { chip: "bill" }, "GST-ready bills,",
   "record", { chip: "pay" }, "payments and TDS, chase", { chip: "bell" }, "overdue fees",
   "and keep every", { chip: "clients" }, "client ledger in one place.",
 ];
@@ -419,7 +418,7 @@ function HowItWorks() {
       <div className="how__sticky">
         <img className="how__grass" src={`${IMG}/Props/Grass.avif`} alt="" style={{ transform: `translateY(${(1 - p) * 8}%) scale(${1.04 + p * 0.04})` }} />
         <div className="how__track" style={{ "--p": p }}>
-          <h2 className="how__title">See how<br />CS Billing works</h2>
+          <h2 className="how__title">See how<br />CBilling works</h2>
           {STEPS.map((s, i) => (
             <article key={i} className="step">
               <p className="step__text"><b>{s.title}</b> {s.body}</p>
@@ -434,22 +433,22 @@ function HowItWorks() {
 
 const ALT = [
   {
-    title: "Import your past bills", body: "Bring clients and bills over from Excel, without retyping anything.",
+    title: "Import your past bills", hl: "past bills", body: "Bring clients and bills over from Excel, without retyping anything.",
     points: ["Upload, map, review and import", "Bill numbers kept exactly as they are", "Clients created along the way"],
     img: `${IMG}/Mockups/ImportData.png`, alt: "Import data screen",
   },
   {
-    title: "Raise a bill in seconds", body: "Audit, tax and compliance fees with reimbursements, all in one bill.",
+    title: "Raise a bill in seconds", hl: "bill", body: "Audit, tax and compliance fees with reimbursements, all in one bill.",
     points: ["Live preview as you type", "GST charged only on your fees", "Reimbursements shown separately"],
     img: `${IMG}/Mockups/image.png`, alt: "New bill screen",
   },
   {
-    title: "Record payments and TDS", body: "Match what came in against each bill and see the balance straight away.",
+    title: "Record payments and TDS", hl: "payments and TDS", body: "Match what came in against each bill and see the balance straight away.",
     points: ["Full or part payments", "TDS tracked on every bill", "Outstanding updates instantly"],
     card: STEPS[2].card,
   },
   {
-    title: "Stay on top of what's due", body: "See your whole practice on one dashboard and follow up at the right time.",
+    title: "Stay on top of what's due", hl: "what's due", body: "See your whole practice on one dashboard and follow up at the right time.",
     points: ["Overdue bills at a glance", "Reminders sorted by age", "Figures for the full financial year"],
     img: `${IMG}/Mockups/Dashboard.png`, alt: "Dashboard screen",
   },
@@ -460,7 +459,7 @@ function AltRows() {
     <section className="sec alt" id="how">
       <div className="sec-head" data-reveal>
         <p className="sec-eyebrow">How it works</p>
-        <h2>See how CS Billing works</h2>
+        <h2>See how CBilling works</h2>
         <p>From your old Excel sheet to a paid bill, one simple step at a time.</p>
       </div>
       {ALT.map((r) => (
@@ -480,6 +479,37 @@ function AltRows() {
   );
 }
 
+// Image and text swap sides on every row. The text sticks while its image scrolls past.
+function FeatureRows() {
+  return (
+    <section className="sec frows" id="features">
+      <div className="sec-head" data-reveal>
+        <p className="sec-eyebrow">Billing features</p>
+        <h2>Everything a CS or CA practice bills for, in one place</h2>
+        <p>Built around audit, tax and compliance fees, reimbursements and TDS, not retail invoices.</p>
+      </div>
+      <div className="wrap">
+        {ALT.map((r, i) => {
+          const [before, after] = r.title.split(r.hl);
+          return (
+            <div key={r.title} className={`frow ${i % 2 ? "frow--flip" : ""}`}>
+              <div className={`frow__media ${i % 2 ? "frow__media--tint" : ""}`} data-reveal>
+                {r.img ? <img src={r.img} alt={r.alt} loading="lazy" /> : <div className="frow__card">{r.card}</div>}
+              </div>
+              <div className="frow__text">
+                <h3>{before}<span className="hl">{r.hl}</span>{after}</h3>
+                <p>{r.body}</p>
+                <ul>{r.points.map((x) => (<li key={x}><span>{CheckIcon}</span>{x}</li>))}</ul>
+                <a href="#demo" className="more">Book a demo {ArrowIcon}</a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function Letter() {
   return (
     <section className="letter" id="letter">
@@ -490,7 +520,7 @@ function Letter() {
         <div className="paper__sheet" style={{ backgroundImage: `url(${IMG}/Props/Paper.avif)` }}>
           <img className="paper__pin" src={`${IMG}/Props/Paperclipsmall.avif`} alt="" />
           <h2>A letter<br />from the makers</h2>
-          <p>We built CS Billing after watching Company Secretaries spend their evenings on spreadsheets. Every bill, every payment and every TDS entry needed effort across different files.</p>
+          <p>We built CBilling after watching Company Secretaries spend their evenings on spreadsheets. Every bill, every payment and every TDS entry needed effort across different files.</p>
           <p>Generic accounting software doesn&apos;t understand professional fees, reimbursements at actuals, or the way a CS practice actually numbers its bills.</p>
           <p>So we made something calmer. Import what you already have, raise bills that look like yours, and always know who owes what.</p>
           <p><strong>Our goal is to give your evenings back. Your practice, your format, your data — always.</strong></p>
@@ -506,7 +536,7 @@ function CTA() {
     <section className="cta-wrap" id="cta">
       <div className="cta" data-reveal>
         <p className="cta__eyebrow">Free 20-minute demo</p>
-        <h2>See your own bills in CS Billing</h2>
+        <h2>See your own bills in CBilling</h2>
         <p>Send us one Excel sheet. On the call we&apos;ll show your clients, bills and outstanding, already imported.</p>
         <div className="cta__btns">
           <a href="/contact" className="btn btn--white btn--lg">Book a free demo <span className="btn__ic">{ArrowIcon}</span></a>
@@ -538,16 +568,22 @@ export default function Landing() {
     <main className="landing">
       <Nav />
       <Hero />
+      {/* <Screens /> */}
       {/* <Thoughts /> */}
+      <FeatureRows />
       <Loop />
-      <Features />
+      <Modules />
+      <KeyPoints />
+      {/* <Features /> */}
       {/* <Story /> */}
       {/* <HowItWorks /> */}
-      <AltRows />
+      {/* <AltRows /> */}
       {/* <Letter /> */}
       <Compare />
       <FAQ />
-      <CTA />
+      <DemoSection />
+      {/* <CTA /> */}
+      <SiteFooter />
     </main>
   );
 }
